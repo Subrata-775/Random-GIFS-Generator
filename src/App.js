@@ -1,4 +1,4 @@
-import logo from './logo.svg';
+
 import './App.css';
 import Random from './_Components/Random';
 import Tag from './_Components/Tag';

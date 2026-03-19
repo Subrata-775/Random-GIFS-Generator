@@ -1,12 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import React, { useState } from 'react';
 import Spinner from './Spinner';
 import useGif from '../hooks/useGif';
 
-const API_KEY = process.env.REACT_APP_GIPHY_API_KEY;
+// const API_KEY = process.env.REACT_APP_GIPHY_API_KEY;
 
 function Tag() {
-    const [tag, setTag] = useState('coffe')
+    const [tag, setTag] = useState('coffe');
     const { gif, loading, fetchData } = useGif(tag);
     return (
         <div className='bg-blue-500 w-1/2 rounded-lg border border-black flex flex-col items-center gap-y-5 mt-[20px]'>

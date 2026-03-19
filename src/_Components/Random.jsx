@@ -1,18 +1,21 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import React, { useState } from 'react';
+
 import Spinner from './Spinner';
 import useGif from '../hooks/useGif';
 
-const API_KEY = process.env.REACT_APP_GIPHY_API_KEY;
+// const API_KEY = process.env.REACT_APP_GIPHY_API_KEY;
 
 function Random() {
-    const [tag, setTag] = useState('car')
+    // const [tag, setTag] = useState('car')
     const { gif, loading, fetchData } = useGif();
     return (
-        <div className='bg-green-500 w-1/2 rounded-lg border border-black flex flex-col items-center gap-y-5 mt-[20px]'>
+        <div className='bg-green-500 w-1/2 rounded-lg border border-black flex 
+        flex-col items-center gap-y-5 mt-[20px]'>
             <h1 className='mt-[15px] text-2xl font-bold underline uppercase'>
                 A RANDOM GIF
             </h1>
+
+            {/* Conditional Rendering using Ternary Operator in React */}
 
             {loading ? (
                 <Spinner />
