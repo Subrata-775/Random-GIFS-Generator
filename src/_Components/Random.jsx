@@ -1,35 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Spinner from './Spinner';
+import useGif from '../hooks/useGif';
 
 const API_KEY = process.env.REACT_APP_GIPHY_API_KEY;
 
 function Random() {
-    const [gif, setGif] = useState('');
-    const [loading, setLoading] = useState(false);
-
-    async function fetchData() {
-        try {
-            setLoading(true);
-            const url = `https://api.giphy.com/v1/gifs/random?api_key=${API_KEY}`;
-            const { data } = await axios.get(url);
-            const imageSource = data.data.images.downsized_large.url;
-            setGif(imageSource);
-        } catch (error) {
-            console.error("Error fetching GIF:", error);
-        } finally {
-            setLoading(false);
-        }
-    }
-
-    useEffect(() => {
-        fetchData();
-    }, []);
-
-    function clickHandler() {
-        fetchData();
-    }
-
+    const [tag, setTag] = useState('car')
+    const { gif, loading, fetchData } = useGif();
     return (
         <div className='bg-green-500 w-1/2 rounded-lg border border-black flex flex-col items-center gap-y-5 mt-[20px]'>
             <h1 className='mt-[15px] text-2xl font-bold underline uppercase'>
@@ -43,7 +21,7 @@ function Random() {
             )}
 
             <button
-                onClick={clickHandler}
+                onClick={() => fetchData()}
                 className='bg-white w-10/12 opacity-70 text-lg py-2 rounded-lg mb-[20px]'
             >
                 Generate
